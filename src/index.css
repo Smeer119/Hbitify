@@ -2,87 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
+    /* Core backgrounds */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 220 15% 15%;
 
+    /* Pastel palette */
+    --habit-yellow: 45 100% 70%;
+    --habit-green: 84 65% 65%;
+    --habit-blue: 214 100% 81%;
+    --habit-pink: 340 100% 84%;
+    --habit-purple: 241 56% 59%;
+    --habit-orange: 25 100% 65%;
+    --habit-mint: 160 50% 70%;
+    --habit-coral: 10 100% 75%;
+
+    /* Primary brand - soft indigo/purple */
+    --primary: 241 56% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Card styling */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 220 15% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 220 15% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 25%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 45%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 45 100% 70%;
+    --accent-foreground: 220 15% 15%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 241 56% 59%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --radius: 1rem;
 
-    --radius: 0.5rem;
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 15% 15% / 0.08);
+    --shadow-card: 0 2px 12px -2px hsl(220 15% 15% / 0.06);
+    --shadow-button: 0 4px 14px -3px hsl(241 56% 59% / 0.35);
+
+    /* Navigation */
+    --nav-background: 0 0% 100%;
+    --nav-active: 241 56% 59%;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --background: 220 15% 10%;
+    --foreground: 0 0% 98%;
+    --card: 220 15% 13%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 15% 13%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 241 56% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 45 100% 70%;
+    --accent-foreground: 220 15% 15%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 241 56% 65%;
+    --nav-background: 220 15% 13%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -100,6 +106,122 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Nunito', sans-serif;
+  }
+}
+
+@layer components {
+  .habit-card {
+    @apply rounded-2xl p-4 relative overflow-hidden transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .habit-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .habit-card-yellow {
+    @apply bg-habit-yellow;
+  }
+
+  .habit-card-green {
+    @apply bg-habit-green;
+  }
+
+  .habit-card-blue {
+    @apply bg-habit-blue;
+  }
+
+  .habit-card-pink {
+    @apply bg-habit-pink;
+  }
+
+  .habit-card-purple {
+    @apply bg-habit-purple text-white;
+  }
+
+  .habit-card-orange {
+    @apply bg-habit-orange;
+  }
+
+  .habit-card-mint {
+    @apply bg-habit-mint;
+  }
+
+  .nav-item {
+    @apply flex flex-col items-center justify-center p-2 rounded-xl transition-colors;
+  }
+
+  .nav-item.active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .date-pill {
+    @apply flex flex-col items-center justify-center px-3 py-2 rounded-xl transition-all duration-200;
+  }
+
+  .date-pill.active {
+    @apply bg-habit-green text-foreground font-bold;
+  }
+
+  .date-pill:not(.active) {
+    @apply bg-secondary text-muted-foreground;
+  }
+
+  .icon-grid-item {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-200 cursor-pointer;
+  }
+
+  .icon-grid-item:hover {
+    transform: scale(1.05);
+  }
+
+  .icon-grid-item.selected {
+    @apply ring-2 ring-foreground ring-offset-2;
+  }
+
+  .progress-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .checkbox-habit {
+    @apply w-7 h-7 rounded-full border-2 border-foreground/30 flex items-center justify-center transition-all duration-200 cursor-pointer;
+  }
+
+  .checkbox-habit.completed {
+    @apply bg-foreground/90 border-foreground/90;
+  }
+}
+
+@layer utilities {
+  .bg-habit-yellow {
+    background-color: hsl(var(--habit-yellow));
+  }
+  .bg-habit-green {
+    background-color: hsl(var(--habit-green));
+  }
+  .bg-habit-blue {
+    background-color: hsl(var(--habit-blue));
+  }
+  .bg-habit-pink {
+    background-color: hsl(var(--habit-pink));
+  }
+  .bg-habit-purple {
+    background-color: hsl(var(--habit-purple));
+  }
+  .bg-habit-orange {
+    background-color: hsl(var(--habit-orange));
+  }
+  .bg-habit-mint {
+    background-color: hsl(var(--habit-mint));
+  }
+  .bg-habit-coral {
+    background-color: hsl(var(--habit-coral));
+  }
+
+  .text-habit-purple {
+    color: hsl(var(--habit-purple));
   }
 }
